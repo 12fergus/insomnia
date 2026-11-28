@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for NotifyIcon (system tray + Windows notifications); part of the Windows Desktop runtime, no NuGet package. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>Insomnia</AssemblyName>
+    <RootNamespace>Insomnia.App</RootNamespace>
+    <ApplicationIcon>Resources\insomnia.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>Insomnia</AssemblyTitle>
+    <Description>Temporarily prevents Windows from going to sleep.</Description>
+    <!-- WPF reads per-monitor DPI awareness from app.manifest; the WinForms analyzer suggestion does not apply. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\insomnia.ico" />
+    <Resource Include="Resources\tray-active.ico" />
+    <Resource Include="Resources\tray-inactive.ico" />
+    <Resource Include="Resources\insomnia-256.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Insomnia.Core\Insomnia.Core.csproj" />
+  </ItemGroup>
+</Project>
